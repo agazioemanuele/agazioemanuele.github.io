@@ -1,0 +1,598 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<!--
+	Dopetrope by HTML5 UP
+	html5up.net | @n33co
+	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
+-->
+<head>
+		<title>Agazio Emanuele Game Programmer</title>
+		<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+		<meta name="description" content="Agazio Emanuele - Game Programmer portfolio" />
+		<meta name="keywords" content="" />
+		<script src="js/jquery.min.js"></script>
+		<script src="js/jquery.dropotron.min.js"></script>
+		<script src="js/skel.min.js"></script>
+		<script src="js/skel-layers.min.js"></script>
+		<script src="js/init.js"></script>
+		<noscript>
+			<link rel="stylesheet" href="css/skel.css" />
+			<link rel="stylesheet" href="css/style.css" />
+			<link rel="stylesheet" href="css/style-desktop.css" />
+		</noscript>
+
+        <!--Script and style for find out more animation-->
+<script>
+
+$(document).ready(function() {
+
+	//select all the a tag with name equal to modal
+	$('a[name=modal]').click(function(e) {
+		//Cancel the link behavior
+		e.preventDefault();
+
+		//Get the A tag
+		var id = $(this).attr('href');
+
+		//Get the screen height and width
+		var maskHeight = $(document).height();
+		var maskWidth = $(window).width();
+
+		//Set heigth and width to mask to fill up the whole screen
+		$('#mask').css({'width':maskWidth,'height':maskHeight});
+
+		//transition effect
+		$('#mask').fadeIn(500);
+		$('#mask').fadeTo("slow",0.8);
+
+		//Get the window height and width
+		var winH = $(window).height();
+		var winW = $(window).width();
+
+		//Set the popup window to center
+		$(id).css('top',  winH/2-$(id).height()/2);
+		$(id).css('left', winW/2-$(id).width()/2);
+
+		//transition effect
+		$(id).fadeIn(500);
+
+	});
+
+	//if mask is clicked
+	$('#mask').click(function () {
+		$(this).hide();
+		$('.window').hide();
+		var myPlayers = document.getElementsByClassName('ytvideo')
+		$('.ytvideo').each(function(){
+    		this.contentWindow && this.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+		});
+	});
+
+	$(window).resize(function () {
+
+ 		var box = $('#boxes .window');
+
+        //Get the screen height and width
+        var maskHeight = $(document).height();
+        var maskWidth = $(window).width();
+
+        //Set height and width to mask to fill up the whole screen
+        $('#mask').css({'width':maskWidth,'height':maskHeight});
+
+        //Get the window height and width
+        var winH = $(window).height();
+        var winW = $(window).width();
+
+        //Set the popup window to center
+        box.css('top',  winH/2 - box.height()/2);
+        box.css('left', winW/2 - box.width()/2);
+
+	});
+
+});
+
+</script>
+<style>
+
+#mask {
+  position:absolute;
+  left:0;
+  top:0;
+  z-index:9000;
+  background-color:#000;
+  display:none;
+}
+
+#boxes .window {
+  position:fixed;
+  left:0;
+  top:0;
+  width:800px;
+  height:600px;
+  display:none;
+  z-index:9999;
+  padding:20px;
+}
+
+#boxes #usgm, #cbl, #erebus, #greekmythar, #light2live, #UDKlevel, #DXmars, #asteroids {
+  border:3px solid #ff6500;
+  width:800px;
+  height:600px;
+  padding:10px;
+  background-color:#ffffff;
+  overflow:auto;
+  max-width:90vw;
+  max-height:85vh;
+  box-sizing:border-box;
+}
+
+#cbl h3, #erebus h3, #greekmythar h3, #light2live h3, #UDKlevel h3, #DXmars h3, #asteroids h3 {
+	text-align:left;
+	font-size: 1.65em;
+}
+
+#cbl p, #erebus p, #greekmythar p, #light2live p, #UDKlevel p, #DXmars p, #asteroids p {
+	text-align:left;
+	font-size: 100%;
+}
+
+#light2live ul {
+	 list-style-type: square;
+	 text-align:left;
+	 font-size: 100%;
+}
+
+</style>
+         <!-- End Script and style for find out more animation-->
+
+	</head>
+	<body class="homepage">
+
+<!--Projects over mask-->
+
+<div id="boxes">
+
+                                   <!--Unreal Shooter Game Mods-->
+<div id="usgm" class="window">
+<header>
+<h3>Unreal Shooter Game Mods</h3>
+</header>
+<div class="row">
+<div class="6u">
+<p>Come test per un colloquio ho dovuto modificare l'Unreal Shooter Game example. Le mod richieste sono wall jump, wall run, jetpack, freezing gun, shrinking gun, rewind e pickup spawn quanto il player muore.
+<br />Dettagli sul processo di sviluppo delle mod può essere consegnato su richiesta.
+<br />
+Multiplayer è supportato in editor.
+<br />
+Wall run e wall jump è meglio provarli su TestingMap, per tutte le altre meccaniche invece è meglio usare Highrise
+<br />
+Bisogna avere Unreal Engine per testare. Sviluppato con UE4.17.1
+<br />
+<h4>Controlli:</h4>
+Jetpack: F o gamepad face right button <br />
+Rewind: G o gamepad left shoulder <br />
+Wall run: V o gamepad right shoulder <br />
+<br />
+Download:<br />
+
+<a href="https://github.com/agazioemanuele/agazioemanuele.github.io/releases/latest/download/ShooterGame.zip" target ="_blank">Project Download</a>
+</p>
+</div>
+
+</div>
+</div>
+
+<!--Creature Battle Lab-->
+<div id="cbl" class="window">
+<header>
+<h3>Creature Battle Lab</h3>
+</header>
+<div class="row">
+<div class="6u">
+<p><a href="http://creaturebattlelab.com" target="_blank">Creature Battle Lab</a> è un gioco d'azione sviluppato da <a href="http://www.dojo-arcade.com/" target="_blank">Dojo Arcade</a> per Android and iOS.<br /> Il giocatore può completamente personalizzare diverse creature. ogni creatra ha 4 diverse abilità scelte per tipologia.<br />Ho lavorato a questo progetto durante i sei mesi finali di sviluppo. Il mio ruolo era come programmatore di supporto, quindi ho dovuto aiutare il team a sviluppare qualsiasi parte del gioco non ancora completata come la modalità carriera, bilanciamento, bug fixing etc.<br /><br/>
+Referenze da Dojo Arcade possono essere procurate se riechieste.
+<br />
+<br />
+Scaricalo ora:<br />
+
+<a href="https://play.google.com/store/apps/details?id=com.DojoArcade.CreatureBattleLab" target ="_blank">Google Play Store</a>
+<br />
+<a href="https://itunes.apple.com/us/app/creature-battle-lab/id960669923?ls=1&mt=8" target ="_blank">Apple AppStore</a>
+</p>
+</div>
+
+<div class="4u">
+<iframe class="ytvideo" width="300" height="165" src="https://www.youtube-nocookie.com/embed/LXAHZ-SMRW8?enablejsapi=1" title="YouTube video" frameborder="0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+</div>
+
+</div>
+</div>
+
+<!--Erebus-->
+<div id="erebus" class="window">
+<header>
+<h3>Erebus</h3>
+</header>
+<div class="row">
+<div class="6u">
+<p>Erebus è stato il mio progetto finale all'università, basato sulla Mitologia Greca. Un archeologo entra per la prima volta in un tempio appena scoperto. All'interno gice il Vaso di Pandora. Una volta trovato e aperto, Erebus viene liberato e tutto il tempio viene offuscato da una presenza oscura. Il giocatore deve sopravvivere all'ambiente e a creature come le Arpie, Medusa e il Minotauro.<br /> Erebus è stato sviluppato per l'Oculus Rift utilizzando Unreal Engine 4 con la creazione di classi C++ e Blueprint visual scripting. Alcuni assets sono stati scaricati da internet mentre altri sono stati creati da me. Ho scritto la mia tesi su questo gioco: focalizzandomi nella così detta immersion experience che l'Oculus Rift da, sulle meccaniche e sull'Intelligenza Artificiale.<br />Per vedere il codice sorgente è necessario Unreal Engine 4.7 con Visual Studio 2012.<br />Premere ALT+ENTER per attivare l'Oculus Rift. <br /><br />Erebus e la mia tesi sono stati usati per la parte di ricerca nella pubblicazione chiamata <a href="publications.html">"Hardware Interfaces for VR Applications: Evaluation on Prototypes"</a> </p>
+</div>
+
+<div class="4u">
+<iframe class="ytvideo" width="300" height="165" src="https://www.youtube-nocookie.com/embed/AnahyWvLm_E?enablejsapi=1" title="YouTube video" frameborder="0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+
+</div>
+
+<div class="4u">
+<iframe class="ytvideo" width="300" height="165" src="https://www.youtube-nocookie.com/embed/QoJPc5XkN7k?enablejsapi=1" title="YouTube video" frameborder="0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+
+</div>
+
+</div>
+<div class="row">
+<div class="4u">
+<a href="https://github.com/agazioemanuele/agazioemanuele.github.io/releases/latest/download/Erebus.zip" class="button alt">Download Exe</a>
+
+</div>
+<div class="4u">
+<a href="https://github.com/agazioemanuele/agazioemanuele.github.io/releases/latest/download/Erebus-src.zip" class="button alt" target="_blank">Download Src</a>
+</div>
+
+<div class="4u">
+<a href="https://drive.google.com/file/d/0B5_vh2mnEyI7TjA1X0xPNjdvWE0/view?usp=sharing" class="button alt" target="_blank">Download Thesis</a>
+</div>
+</div>
+
+</div>
+
+<!--Light2Live-->
+<div id="light2live" class="window">
+<header>
+<h3>Light2Live</h3>
+</header>
+<div class="row">
+<div class="6u">
+<p>Alla fine del primo anno all'University of Westminster abbiamo dovuto sviluppare un gioco 2D usando Microsoft XNA con C#. Light2Live è il risultato di un lavoro di gruppo con altri 2 programmatori del mio corso. Il gioco è un Platform  dove il giocatore deve risolvere diversi puzzle per trovare la via d'uscita di una casa infestata. L'ambiente è completamente scuro, il giocatore ha solo una torcia per poter illuminare una parte della stanza. La luce può cambiare colore: giallo, rosso, verde e blu. L'ambiente reagisce in maniera diversa per ogni colore, mostrando o nascondendo porte e oggetti. La casa è infestata da fantasmi, per sconfiggerli il giocatore deve puntare la luce corrispondente verso di loro.<br />A Febbraio 2014 il Business and University Games Syndicate (<a href="http://bugsnet.org/" target="_blank">B.U.G.S.</a>) ha scelto Light2Live come uno dei giochi da mostrare durante l'evento di apertura del sito.<br />Le parti programmate da me sono:</p>
+<ul>
+<li>Creazione della maschera per scurire l'ambiente</li>
+<li>La meccanica del cambio della luce</li>
+<li>Reazione dell'ambiente a seconda della luce</li>
+<li>Creazione degli oggetti di gioco, collegando porte e chiavi per teleportare il giocatore da una parte all'altra della mappa</li>
+<li>Collision detection</li>
+<li>Rotazione del braccio</li>
+<li>Main Menu</li>
+<li>Finite State Machine</li>
+</ul>
+</div>
+
+<div class="4u">
+<iframe class="ytvideo" width="300" height="165" src="https://www.youtube-nocookie.com/embed/NVB5soIH4eg?enablejsapi=1" title="YouTube video" frameborder="0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+</div>
+
+</div>
+<div class="row">
+<div>
+<a href="https://www.indiedb.com/games/light2live/downloads/light2live-10" class="button alt" target="_blank">Download Exe</a>
+</div>
+
+</div>
+</div>
+
+<!--Greek Mythology AR-->
+<div id="greekmythar" class="window">
+<header>
+<h3>Greek Mythology AR</h3>
+</header>
+<div class="row">
+<div class="6u">
+<p>Il modulo di Pervasive Computing si focalizzava sull'ubiquitous technologies. Alla fine del modulo abbiamo dovuto consegnare un progetto che poteva essere un'applicazione commerciale o educativa. Ho scelto di sviluppare un'applicazione edicativa che usa la Realtà Aumentata per far interagire l'utente con i modelli grafici. Nella mia idea l'utente utilizza i marker per vedere le creature mitologiche prender vita. L'applicazione è composta da due modalità di gioco. La prima è completamente educativa, quindi l'utente può vedere la creatura e leggere all'interno di un text box la sua storia e i suoi dettagli. Questa modalità riconosce solo un marker alla volta.<br /> La seconda modalità è la modalità ricreativa, dove l'utente può interagire con le creature facendole muovere, combattere o volare. Questa modalità può essere aggiornata con più interazioni e animazioni. In questa modalità possono essere letti fino a 4 marker contemporaneamente.<br /> Per lo sviluppo di questa applicazione è stato usato Vuforia con Unity in C#.</p>
+</div>
+
+<div class="4u">
+<iframe class="ytvideo" width="300" height="165" src="https://www.youtube-nocookie.com/embed/hXRVSxjMwYY?enablejsapi=1" title="YouTube video" frameborder="0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+</div>
+
+</div>
+<div class="row">
+<div>
+<a href="https://drive.google.com/file/d/0B5_vh2mnEyI7R0M0TFl1MUJFNFE/view?usp=sharing" class="button alt" target="_blank">Download Src</a>
+</div>
+
+<div>
+<a href="https://drive.google.com/file/d/0B5_vh2mnEyI7SXBLR3haYUJ1Ukk/view?usp=sharing" class="button alt" target="_blank">Download Markers</a>
+</div>
+
+</div>
+</div>
+
+<!--UDK Level-->
+<div id="UDKlevel" class="window">
+<header>
+<h3>UDK Level</h3>
+</header>
+<div class="row">
+<div class="6u">
+<p>Questo è il risultato di un processo di design fatto per il modulo di Game Engine and Platforms. Avevamo liberà di design. La mia idea era di sviluppare un'isola tropicale divisa in due parti da un vulcano. La prima parte è la tipica isola paradisiaca, spiagge lunge e palme. All'interno del vulcano è presente un labirinto. Una volta che il giocatore trova la sua via d'uscita riesce a raggiungere la seconda parte dell'isola, quella non visibile ad inzio livello.Questa parte rappresenta l'inferno, quindi sono presenti elementi spesso collegati all'inferno come teschi e fuoco. C'è un tempio di lava con alcune piattaforme in movimento. Il giocatore deve saltare da una piattaforma all'altra per cercare di raggiungere la fine del livello. Durante lo sviluppo ho avuto problemi con il mio vecchio portatile perchè non era avvastanza potente per permettermi di creare l'ambiente che avevo in mente durante la fase di design.</p>
+</div>
+
+<div class="4u">
+<iframe class="ytvideo" width="300" height="165" src="https://www.youtube-nocookie.com/embed/yHR1YM6uPLA?enablejsapi=1" title="YouTube video" frameborder="0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+</div>
+
+</div>
+</div>
+
+<!--DirectX Mars-->
+<div id="DXmars" class="window">
+<header>
+<h3>DirectX Mars</h3>
+</header>
+<div class="row">
+<div class="6u">
+<p>Questo è un progetto creato per il modulo di Real Time Graphics. Dovevamo creare un livello usando puro DirectX (Direct3D) e C++. Potevamo scegliere quello che volevamo come design. La mia idea era di creare un'ipotetica civiltà perduta marziana. Nel livello sono presenti statue, un tempio, un'arena, un Mars Rover che si muove e un un UFO. L'UFO e il teleport sono interattivi, ho dovuto creare tutte le collisioni a mano per non attraversare i modelli.<br />Le meshes sono state scaricate da <a href="https://www.turbosquid.com/" target="_blank">Turbosquid</a>.<br />I controlli sono:<br />asdw per muoversi<br />mouse per la rotazione<br />click sinistro per interagire<br />e per sbloccare il mouse.</p>
+</div>
+
+<div class="4u">
+<iframe class="ytvideo" width="300" height="165" src="https://www.youtube-nocookie.com/embed/TPYARkjhb5o?enablejsapi=1" title="YouTube video" frameborder="0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+</div>
+
+</div>
+<div class="row">
+<div>
+<a href="https://www.dropbox.com/s/gl0xckpd692ojzb/AgazioEmanuele-DirectXMarsExe.zip?dl=0" class="button alt" target="_blank">Download Exe</a>
+</div>
+<div>
+<a href="https://www.dropbox.com/s/kwlffiae5lt88nn/AgazioEmanuele-DirectXMarsSrc.zip?dl=0" class="button alt" target="_blank">Download Src</a>
+</div>
+
+</div>
+</div>
+
+<!--Ateroids-->
+<div id="asteroids" class="window">
+<header>
+<h3>Asteroids in OpenGL</h3>
+</header>
+<div class="row">
+<div class="6u">
+<p> Asteroids è stato il primo progetto per il modulo di Introduction to 3D Graphics. Questo progetto voleva testare le nostre capacità nell'usare OpenGL e GLUT. Abbiamo dovuto sviluppare solo una semplice versione di asteroids senza la fisica. L'ho sviluppato con XCode su Mac.</p>
+</div>
+
+<div class="4u">
+<iframe class="ytvideo" width="300" height="165" src="https://www.youtube-nocookie.com/embed/dkCB8pLnZM0?enablejsapi=1" title="YouTube video" frameborder="0" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>
+</div>
+
+</div>
+<div class="row">
+<div>
+<a href="https://drive.google.com/file/d/0B5_vh2mnEyI7OWRtaHNrYWZLLXM/view?usp=sharing" class="button alt" target="_blank">Download Src</a>
+</div>
+
+</div>
+</div>
+
+</div>
+
+<!-- Mask to cover the whole screen -->
+  <div id="mask"></div>
+</div>
+
+		<!-- Header -->
+			<div id="header-wrapper">
+				<div id="header">
+
+                     <div align="right"><a href="portfolio.html"><img src="icons/en.png" alt="" /></a></div>
+
+					<!-- Logo -->
+						<h1><a href="index.html">Agazio Emanuele</a></h1>
+
+					<!-- Nav -->
+						<nav id="nav">
+							<ul>
+								<li><a href="index-IT.html">Chi sono</a></li>
+								<li class="current"><a href="portfolio-IT.html">Portfolio</a></li>
+								<li><a href="CV/AgazioEmanueleCV-ITA.pdf" target="_blank">Curriculum Vitae</a></li>
+                                <li><a href="publications-IT.html">Pubblicazioni</a></li>
+								<li><a href="other-IT.html">Altro</a></li>
+							</ul>
+						</nav>
+
+				</div>
+			</div>
+
+		<!-- Main -->
+			<div id="main-wrapper">
+				<div class="container">
+					<div class="row">
+						<div class="12u">
+
+							<!-- Portfolio -->
+								<section>
+									<div class="row">
+                                    <!--Unreal Shooter Game Mods-->
+                                    <div class="4u">
+											<section class="box">
+												<a href="#usgm" class="image featured" name="modal"><img src="images/USGM.jpg" alt="" /></a>
+												<header>
+													<h3>Unreal Shooter Game Mods</h3>
+												</header>
+												<p>Wall run, wall jump, jetpack, freezing gun, shrinking gun, rewind and ammo spawn on death mods di Unreal Shoter Game example. Questo progetto è stato creato su richiesta come parte di un colloquio.</p>
+												<footer>
+													<a href="#usgm" class="button alt" name="modal">Espandi</a>
+												</footer>
+											</section>
+										</div>
+                                    <!--Creature Battle Lab-->
+                                    <div class="4u">
+											<section class="box">
+												<a href="#cbl" class="image featured" name="modal"><img src="images/CBL.jpg" alt="" /></a>
+												<header>
+													<h3>Creature Battle Lab</h3>
+												</header>
+												<p>Un action game con diverse creature personalizzabili che combattono all'interno di arene a tema. <br />Ho lavorato a questo progetto nel 2016 per Dojo Arcade. </p>
+												<footer>
+													<a href="#cbl" class="button alt" name="modal">Espandi</a>
+												</footer>
+											</section>
+										</div>
+                                    <!--Erebus-->
+										<div class="4u">
+											<section class="box">
+												<a href="#erebus" class="image featured" name="modal"><img src="images/Erebus.jpg" alt="" /></a>
+												<header>
+													<h3>Erebus</h3>
+												</header>
+												<p>Action Adventure game basato sulla Mitologia Greca. Sviluppato per Oculus Rift con Unreal Engine 4 e C++. <br> Questo è stato il mio progetto finale all'università.</p>
+												<footer>
+													<a href="#erebus" class="button alt" name="modal">Espandi</a>
+												</footer>
+											</section>
+										</div>
+                                        <!--Light2Live-->
+										<div class="4u">
+											<section class="box">
+												<a href="#light2live" class="image featured" name="modal"><img src="images/Light2Live.jpg" alt="" /></a>
+												<header>
+													<h3>Light2Live</h3>
+												</header>
+												<p>Platform game con puzzle solving. Sviluppato alla fine del mio primo anno all'università. Qusto progetto è stato presentato live durante l'evento di apertura del B.U.G.S. nel 2014.</p>
+												<footer>
+													<a href="#light2live" class="button alt" name="modal">Espandi</a>
+												</footer>
+											</section>
+										</div>
+
+                                        <!--Gree Mythology VR-->
+										<div class="4u">
+											<section class="box">
+												<a href="#greekmythar" class="image featured"name="modal"><img src="images/GreekMythAR.jpg" alt="" /></a>
+												<header>
+													<h3>Greek Mythology AR</h3>
+												</header>
+												<p>Questo è stato il mio progetto finale per il modulo di Pervasive Computing. Vengono utilizzati custom markers per far prendere vita alle figure mitologice. Sviluppato con Unity e Vuforia in C#.</p>
+												<footer>
+													<a href="#greekmythar" class="button alt" name="modal">Espandi</a>
+												</footer>
+											</section>
+										</div>
+
+                                    <!--UDKLevel-->
+										<div class="4u">
+											<section class="box">
+												<a href="#UDKlevel" class="image featured"name="modal"><img src="images/UDKLevel.jpg" alt="" /></a>
+												<header>
+													<h3>UDK Level</h3>
+												</header>
+												<p>Progetto per il modulo di Game Engine, Scelta libera di design di un livello usando Unreal Development Kit (UDK).<br /> <br /> <br /> </p>
+												<footer>
+													<a href="#UDKlevel" class="button alt" name="modal">Espandi</a>
+												</footer>
+											</section>
+										</div>
+                                        <!--DXMars-->
+										<div class="4u">
+											<section class="box">
+												<a href="#DXmars" class="image featured" name="modal"><img src="images/DXMars.jpg" alt="" /></a>
+												<header>
+													<h3>DirectX Mars</h3>
+												</header>
+												<p>Progetto per il modulo di Real Time Graphics. Creazione di una scena utilizzando solo DirectX e C++. <br /> <br /> <br /></p>
+												<footer>
+													<a href="#DXmars" class="button alt" name="modal">Espandi</a>
+												</footer>
+											</section>
+										</div>
+
+                                        <!--Asteroids-->
+										<div class="4u">
+											<section class="box">
+												<a href="#asteroids" class="image featured" name="modal"><img src="images/Asteroids.jpg" alt="" /></a>
+												<header>
+													<h3>Asteroids in OpenGL </h3>
+												</header>
+												<p>Primo progetto per il modulo Introduction to 3D Graphics. Lo storico e famoso Asteroids sviluppato con OpenGL e GLUT. <br /> <br /> <br /></p>
+												<footer>
+													<a href="#asteroids" class="button alt" name="modal">Espandi</a>
+												</footer>
+											</section>
+										</div>
+									</div>
+								</section>
+
+						</div>
+					</div>
+				</div>
+</div>
+
+		<!-- Footer -->
+        <div id="footer-wrapper">
+				<section id="footer" class="container">
+
+                <div class="row">
+
+                <div class="2u"></div>
+
+						<div class="4u">
+								<header>
+									<h2>Contatti</h2>
+								</header>
+
+								<ul class="contact">
+
+									<!--li>
+										<h3>Address</h3>
+										<p>
+											Agazio Emanuele<br>
+											28 Collingwood House, <br /> Darling Row<br>
+											London, UK E1 5RR
+										</p>
+									</li-->
+
+									<li>
+										<h3>Mail</h3>
+										<p><a href="mailto:agazio.emanuele@gmail.com">agazio.emanuele@gmail.com</a></p>
+									</li>
+
+								</ul>
+						</div>
+
+                        <div class="4u">
+
+                        <ul class="social">
+								<header><h2><br /></h2></header>
+									<li><a class="icon fa-facebook" href="https://www.facebook.com/agazio.emanuele"><span class="label">Facebook</span></a></li>
+
+									<li><a class="icon fa-twitter" href="https://twitter.com/Agaz5"><span class="label">Twitter</span></a></li>
+
+									<li><a class="icon fa-linkedin" href="https://uk.linkedin.com/in/agazioemanuele"><span class="label">LinkedIn</span></a></li>
+
+                                    <li><a class="icon fa-youtube" href="https://www.youtube.com/channel/UCvwKCS7mJ41l4ggiTRg1K6w"><span class="label">YouTube</span></a></li>
+
+								</ul>
+                        </div>
+
+					</div>
+
+					<div class="row">
+
+						<div class="12u">
+
+							<!-- Copyright -->
+
+								<div id="copyright">
+									<ul class="links">
+										<li>© Agazio Emanuele 2020</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li>
+
+									</ul>
+								</div>
+						</div>
+
+					</div>
+
+				</section>
+
+		</div>
+        <div id="skel-layers-hiddenWrapper" style="height: 100%;"></div>
+        <div id="skel-layers-visibleWrapper" style="position: relative;"></div>
+	</body>
+</html>
